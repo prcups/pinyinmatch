@@ -2,19 +2,26 @@
 #define PINYINMATCH_H
 
 #include <QObject>
-#include <QMultiHash>
-#include <QFile>
-#include <QTextStream>
+#include <QStringList>
 #include <QStringView>
-#include <QDebug>
+
+struct _pinyin_context_t;
+struct _pinyin_instance_t;
 
 class PinyinMatch : public QObject
 {
     Q_OBJECT
-    QMultiHash <QChar, QString> pinyinMap;
+
 public:
     PinyinMatch();
-    bool MatchStr(const QStringView & hanziStr, const QStringView &pinyinStr);
+    ~PinyinMatch() override;
+
+    QStringList GetPinyins(QChar hanzi) const;
+    bool MatchStr(const QStringView &hanziStr, const QStringView &pinyinStr);
+
+private:
+    _pinyin_context_t *pinyinContext = nullptr;
+    _pinyin_instance_t *pinyinInstance = nullptr;
 };
 
 #endif // PINYINMATCH_H
